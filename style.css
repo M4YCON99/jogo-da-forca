@@ -1,0 +1,80 @@
+:root{
+  --bg: #0f1724;
+  --card: #0b1220;
+  --accent: #7dd3fc;
+  --accent-2: #60a5fa;
+  --muted: #94a3b8;
+  --danger: #fb7185;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #071021 0%, #0b1220 100%);
+  color: #e6eef6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+
+.container{
+  width:100%;
+  max-width:920px;
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap:28px;
+  align-items:start;
+}
+
+.left{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:28px;
+  box-shadow:0 6px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+.right{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg, rgba(255,255,255,0.015), rgba(255,255,255,0.007));
+  padding:28px;
+  border-radius:14px;
+}
+
+h1{margin:0 0 8px;font-size:20px;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent-2)}
+h2{margin:0 0 16px;font-size:20px;color:var(--accent)}
+
+.palavra-line{font-size:22px;letter-spacing:4px;margin:8px 0 12px;color:#fff}
+#palavra-display{font-family: 'Courier New', monospace; font-weight:600; color:var(--accent)}
+
+.controls{display:flex;flex-direction:column;gap:10px}
+.input-row{display:flex;align-items:center;gap:8px}
+label{font-size:14px;color:var(--muted)}
+input#letra{width:48px;height:48px;border-radius:8px;background:#071021;border:1px solid rgba(255,255,255,0.04);color:#fff;font-weight:700;font-size:18px;text-align:center}
+button{border:0;padding:10px 14px;border-radius:10px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#012a38;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,36,0.45);transition:transform .12s ease, box-shadow .12s ease}
+button:active{transform:translateY(1px)}
+.btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);box-shadow:none}
+
+#letras-erradas{color:var(--muted);font-size:14px;margin:6px 0}
+#mensagem{font-weight:700;margin-top:4px;color:var(--accent)}
+.win{color: #34d399;}
+.lose{color: var(--danger);}
+
+/* Hangman SVG styling */
+#hangman{width:260px;height:auto;display:block}
+.part{opacity:0;transition:opacity .3s ease, transform .25s cubic-bezier(.2,.9,.3,1);transform-origin:center;transform:translateY(-6px) scale(.98)}
+.part.show{opacity:1;transform:translateY(0) scale(1)}
+
+/* Pequena responsividade */
+@media (max-width:880px){
+  .container{grid-template-columns:1fr;}
+  .right{order:-1;margin-bottom:12px}
+  #hangman{width:200px}
+}
+
+/* foco acessível */
+input:focus, button:focus{outline:2px solid rgba(125,211,252,0.18);outline-offset:2px}
